@@ -1,19 +1,31 @@
-# Description
-Load po files for use with `ngx-translate`
+# @npeersab/ngx-translate-po-http-loader
 
-## Installation:
+Load `.po` (gettext) translation files for [`ngx-translate`](https://github.com/ngx-translate/core).
 
- ```
+A maintained fork of [`@biesbjerg/ngx-translate-po-http-loader`](https://www.npmjs.com/package/@biesbjerg/ngx-translate-po-http-loader), upgraded for **Angular 7** and **ngx-translate 11**.
+
+## Compatibility
+
+| Dependency            | Version   |
+| --------------------- | --------- |
+| Angular               | `^7.0.0`  |
+| `@ngx-translate/core` | `^11.0.0` |
+| rxjs                  | `^6.3.0`  |
+
+## Installation
+
+```sh
 npm i @ngx-translate/core --save
-npm i @biesbjerg/ngx-translate-po-http-loader --save
- ```
+npm i @npeersab/ngx-translate-po-http-loader --save
+```
 
-## Usage:
+## Usage
+
 ```ts
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
-import { TranslatePoHttpLoader } from '@biesbjerg/ngx-translate-po-http-loader';
+import { TranslatePoHttpLoader } from '@npeersab/ngx-translate-po-http-loader';
 
 export function createTranslateLoader(http: HttpClient) {
 	return new TranslatePoHttpLoader(http, 'assets/i18n', '.po');
@@ -34,4 +46,70 @@ export function createTranslateLoader(http: HttpClient) {
 	bootstrap: [AppComponent]
 })
 export class AppModule { }
+```
+
+The loader requests `<prefix>/<lang><suffix>` as plain text and parses it with [gettext-parser](https://github.com/smhg/gettext-parser).
+
+## Configuration
+
+### File location
+
+The constructor takes an optional `prefix` (default `i18n`) and `suffix` (default `.po`):
+
+```ts
+new TranslatePoHttpLoader(http, 'assets/i18n', '.po'); // requests assets/i18n/en.po
+```
+
+### Message contexts (`domain`)
+
+`.po` files can group entries into **message contexts** (`msgctxt`). The loader's `domain` property selects which context to serve; it defaults to `''` (the implicit "no context" domain):
+
+```ts
+const loader = new TranslatePoHttpLoader(http);
+loader.domain = 'admin'; // serve only entries under msgctxt "admin"
+```
+
+Given this file:
+
+```po
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "hello.world"
+msgstr "Hello World"
+
+msgctxt "admin"
+msgid "save"
+msgstr "Save changes"
+```
+
+- `domain = ''` (default) → `{ "hello.world": "Hello World" }`
+- `domain = 'admin'` → `{ "save": "Save changes" }`
+- a missing domain yields `{}` instead of an error
+
+Parsing details:
+
+- untranslated entries (empty `msgstr`) are skipped
+- the metadata header entry (`msgid ""`) is skipped
+- for plural entries the last plural form is used
+- fuzzy entries are included
+- escape sequences in `msgstr` values are decoded
+
+## Credits
+
+- Original project and author: **Kim Biesbjerg** — [`@biesbjerg/ngx-translate-po-http-loader`](https://www.npmjs.com/package/@biesbjerg/ngx-translate-po-http-loader) on npm and [biesbjerg/ngx-translate-po-http-loader](https://github.com/biesbjerg/ngx-translate-po-http-loader) on GitHub. This package is a fork of his work, published under the MIT license.
+- Current maintainer: **Noor Peersab** — fork upgraded to Angular 7 / ngx-translate 11, with a regression test suite.
+- Contributors to the original project: Eslam Mostafa, Colin Valière, Conor Mac Aoidh, Sean G. Wright.
+
+## License
+
+MIT © Kim Biesbjerg — see [LICENSE](./LICENSE).
+
+## Development
+
+```sh
+npm install
+npm test        # compile + run the node:test suite (requires Node >= 20)
+npm run build   # emit dist/ (published as main/typings)
 ```

@@ -18,6 +18,6 @@ Angular library that loads `.po` (gettext) files for `ngx-translate`. Single cla
 
 ## Repo / packaging notes
 
-- The npm package is published as `@biesbjerg/ngx-translate-po-http-loader`, but the git remote is a fork (`github.com/npeersab/...`). Don't "fix" the name mismatch or change the `name` field.
+- The npm package is published as `@npeersab/ngx-translate-po-http-loader` — a fork of the original `@biesbjerg/ngx-translate-po-http-loader` by Kim Biesbjerg. Keep the original-author credits in `README.md` and `LICENSE` intact when republishing.
 - `TranslatePoHttpLoader.domain` selects the gettext message context (default `''`); `parse()` returns `{}` when that context is missing from the `.po` file — keep that empty-object contract.
 - `dist/` is a build artifact (`npm run clean` wipes it); never edit or commit it.

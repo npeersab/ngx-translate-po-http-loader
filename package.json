@@ -1,5 +1,5 @@
 {
-  "name": "@biesbjerg/ngx-translate-po-http-loader",
+  "name": "@npeersab/ngx-translate-po-http-loader",
   "version": "4.0.0",
   "description": "Load po files for use with ngx-translate",
   "main": "dist/index.js",
@@ -16,15 +16,15 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/biesbjerg/ngx-translate-po-http-loader.git"
+    "url": "https://github.com/npeersab/ngx-translate-po-http-loader.git"
   },
   "keywords": [],
-  "author": "Kim Biesbjerg <kim@biesbjerg.com>",
+  "author": "Noor Peersab <npeersab77@gmail.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/biesbjerg/ngx-translate-po-http-loader/issues"
+    "url": "https://github.com/npeersab/ngx-translate-po-http-loader/issues"
   },
-  "homepage": "https://github.com/biesbjerg/ngx-translate-po-http-loader",
+  "homepage": "https://github.com/npeersab/ngx-translate-po-http-loader",
   "engines": {
     "node": ">=4.1.1"
   },
