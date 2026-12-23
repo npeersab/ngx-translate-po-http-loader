@@ -115,4 +115,21 @@ msgstr "He said "hi" there"
 		assert.deepStrictEqual(loader.parse(contents), {});
 	});
 
+	// Characterization test: gettext-parser 5.x collects obsolete (#~) entries
+	// into a separate top-level "obsolete" table (4.x instead leaked them into
+	// the following entry's translator comment). The loader only reads
+	// translations, so obsolete entries never surface — pinned across the change.
+	it('ignores obsolete entries (#~)', () => {
+		const loader = new TranslatePoHttpLoader(null);
+		const contents = `#~ msgid "Old"
+#~ msgstr "Alt"
+
+msgid "Current"
+msgstr "Aktuell"
+`;
+		assert.deepStrictEqual(loader.parse(contents), {
+			'Current': 'Aktuell'
+		});
+	});
+
 });
