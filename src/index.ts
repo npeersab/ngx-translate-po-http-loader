@@ -39,7 +39,7 @@ export class TranslatePoHttpLoader implements TranslateLoader {
 
 		let po: any;
 		try {
-			po = gettext.po.parse(contents, 'utf-8');
+			po = gettext.po.parse(contents, { defaultCharset: 'utf-8' });
 		} catch (e) {
 			// gettext-parser 3.x throws SyntaxError on malformed PO content;
 			// keep the loader's contract: return {} instead of propagating.
