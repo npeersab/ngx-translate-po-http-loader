@@ -37,7 +37,14 @@ export class TranslatePoHttpLoader implements TranslateLoader {
 	public parse(contents: string): any {
 		let translations: { [key: string]: string } = {};
 
-		const po = gettext.po.parse(contents, 'utf-8');
+		let po: any;
+		try {
+			po = gettext.po.parse(contents, 'utf-8');
+		} catch (e) {
+			// gettext-parser 3.x throws SyntaxError on malformed PO content;
+			// keep the loader's contract: return {} instead of propagating.
+			return translations;
+		}
 		if (!po.translations.hasOwnProperty(this.domain)) {
 			return translations;
 		}

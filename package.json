@@ -1,6 +1,6 @@
 {
   "name": "@npeersab/ngx-translate-po-http-loader",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "description": "Load po files for use with ngx-translate",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",
@@ -33,7 +33,7 @@
     "rxjs": "^6.5.3"
   },
   "dependencies": {
-    "gettext-parser": "2.1.0"
+    "gettext-parser": "3.1.1"
   },
   "devDependencies": {
     "@angular/core": "^10.0.0",

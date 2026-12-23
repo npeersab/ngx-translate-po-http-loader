@@ -105,4 +105,14 @@ msgstr "Standard"
 		assert.deepStrictEqual(loader.parse('this is not a valid po file @@@'), {});
 	});
 
+	// Characterization test: gettext-parser 3.x throws SyntaxError on content
+	// with unescaped quotes; the guard in parse() keeps the {} contract.
+	it('returns an empty object for contents with unescaped quotes', () => {
+		const loader = new TranslatePoHttpLoader(null);
+		const contents = `msgid "Bad"
+msgstr "He said "hi" there"
+`;
+		assert.deepStrictEqual(loader.parse(contents), {});
+	});
+
 });
