@@ -1,0 +1,23 @@
+# AGENTS.md
+
+Angular library that loads `.po` (gettext) files for `ngx-translate`. Single class `TranslatePoHttpLoader` in `src/index.ts`; that's the whole codebase.
+
+## Commands
+
+- Setup: `npm install` (no `node_modules` checked in).
+- Build: `npm run build` (`clean` + `tsc`, outputs to `dist/`, which is what gets published as `main`/`typings`).
+- Lint: `npm run lint` — **gotcha**: the script is `tslint --force '*.ts'`, which globs only root-level `.ts` files (there are none), so it lints nothing in practice. Style enforcement happens by hand; don't trust lint to catch issues.
+- There are **no tests**. Verify changes with `npm run build` only.
+
+## Toolchain quirks (old stack — don't modernize)
+
+- TypeScript pinned to **2.7.2**, target `es5`, module `commonjs`. No newer syntax/stdlib features; `npm update`/adding modern dev deps will break the build.
+- Linter is **tslint** (with `tslint-eslint-rules`), not ESLint. Key enforced style: **tabs for indentation**, single quotes, semicolons, strict member ordering (see `tslint.json`), no trailing commas.
+- `@angular/core`/`@angular/common` and `@ngx-translate/core` are peer dependencies — code against Angular 6 / rxjs 6 APIs only.
+- Only runtime dependency: `gettext-parser` pinned to `1.3.1`. It has no typings; `src/declarations.d.ts` declares the module — don't remove that file or add `@types/gettext-parser`.
+
+## Repo / packaging notes
+
+- The npm package is published as `@biesbjerg/ngx-translate-po-http-loader`, but the git remote is a fork (`github.com/npeersab/...`). Don't "fix" the name mismatch or change the `name` field.
+- `TranslatePoHttpLoader.domain` selects the gettext message context (default `''`); `parse()` returns `{}` when that context is missing from the `.po` file — keep that empty-object contract.
+- `dist/` is a build artifact (`npm run clean` wipes it); never edit or commit it.
