@@ -1,7 +1,4 @@
 {
-	"rulesDirectory": [
-		"node_modules/tslint-eslint-rules/dist/rules"
-	],
 	"rules": {
 		"indent": [true, "tabs"],
 		"semicolon": [true, "always", "ignore-interfaces"],

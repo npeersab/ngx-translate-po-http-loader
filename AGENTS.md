@@ -12,9 +12,9 @@ Angular library that loads `.po` (gettext) files for `ngx-translate`. Single cla
 ## Toolchain quirks (old stack — don't modernize)
 
 - TypeScript pinned to **3.9.10** (the last 3.9.x; Angular 10 requires `>=3.9 <4.1`), target `es5`, module `commonjs`. No newer syntax/stdlib features; `npm update`/adding modern dev deps will break the build.
-- Linter is **tslint** (with `tslint-eslint-rules`), not ESLint. Key enforced style: **tabs for indentation**, single quotes, semicolons, strict member ordering (see `tslint.json`), no trailing commas.
+- Linter is **tslint** (not ESLint), core rules only; `tslint-eslint-rules` was removed as unused — no `ter-` rule was ever referenced. Key enforced style: **tabs for indentation**, single quotes, semicolons, strict member ordering (see `tslint.json`), no trailing commas.
 - `@angular/core`/`@angular/common`, `@ngx-translate/core` and `rxjs` are peer dependencies — code against Angular 10 / rxjs 6 APIs only.
-- Only runtime dependency: `gettext-parser` pinned to `1.3.1`. It has no typings; `src/declarations.d.ts` declares the module — don't remove that file or add `@types/gettext-parser`.
+- Only runtime dependency: `gettext-parser` pinned to **2.1.0** (the last 2.x; bumped from 1.3.1 with byte-identical parse output verified). It still has no typings; `src/declarations.d.ts` declares the module — don't remove that file or add `@types/gettext-parser`.
 
 ## Repo / packaging notes
 
