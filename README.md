@@ -1,8 +1,13 @@
 # @npeersab/ngx-translate-po-http-loader
 
-Load `.po` (gettext) translation files for [`ngx-translate`](https://github.com/ngx-translate/core).
+[![CI](https://github.com/npeersab/ngx-translate-po-http-loader/actions/workflows/ci.yml/badge.svg)](https://github.com/npeersab/ngx-translate-po-http-loader/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/%40npeersab%2Fngx-translate-po-http-loader.svg?maxAge=2592000&style=flat-square)](https://www.npmjs.com/package/@npeersab/ngx-translate-po-http-loader)
+[![npm downloads](https://img.shields.io/npm/dt/%40npeersab%2Fngx-translate-po-http-loader.svg)](https://www.npmjs.com/package/@npeersab/ngx-translate-po-http-loader)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/npeersab/ngx-translate-po-http-loader/blob/master/LICENSE)
 
-A maintained fork of [`@biesbjerg/ngx-translate-po-http-loader`](https://www.npmjs.com/package/@biesbjerg/ngx-translate-po-http-loader), upgraded for **Angular 7** and **ngx-translate 11**.
+Load `.po` (gettext) translation files for [`ngx-translate`](https://github.com/ngx-translate/core), upgraded for **Angular 7** and **ngx-translate 11**.
+
+> **Fork notice:** This project is a fork of [`@biesbjerg/ngx-translate-po-http-loader`](https://www.npmjs.com/package/@biesbjerg/ngx-translate-po-http-loader). All credit for the original library belongs to its author, [Kim Biesbjerg](https://github.com/biesbjerg). This fork maintains the Angular 7 compatible release line, published as [@npeersab/ngx-translate-po-http-loader](https://www.npmjs.com/package/@npeersab/ngx-translate-po-http-loader).
 
 ## Compatibility
 

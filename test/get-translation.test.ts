@@ -13,7 +13,7 @@ describe('TranslatePoHttpLoader.getTranslation()', () => {
 
 	it('requests <prefix>/<lang><suffix> as text with the default prefix and suffix', () => {
 		const http = new FakeHttpClient();
-		const loader = new TranslatePoHttpLoader(<any>http);
+		const loader = new TranslatePoHttpLoader(http as any);
 
 		loader.getTranslation('en').subscribe();
 
@@ -24,7 +24,7 @@ describe('TranslatePoHttpLoader.getTranslation()', () => {
 
 	it('honours a custom prefix and suffix', () => {
 		const http = new FakeHttpClient();
-		const loader = new TranslatePoHttpLoader(<any>http, 'assets/i18n', '.po');
+		const loader = new TranslatePoHttpLoader(http as any, 'assets/i18n', '.po');
 
 		loader.getTranslation('de').subscribe();
 
@@ -35,7 +35,7 @@ describe('TranslatePoHttpLoader.getTranslation()', () => {
 	it('emits parsed translations instead of the raw file contents', () => {
 		const http = new FakeHttpClient();
 		http.response = of(SIMPLE_PO);
-		const loader = new TranslatePoHttpLoader(<any>http);
+		const loader = new TranslatePoHttpLoader(http as any);
 
 		let emitted: any = null;
 		loader.getTranslation('en').subscribe((value: any) => emitted = value);
@@ -47,7 +47,7 @@ describe('TranslatePoHttpLoader.getTranslation()', () => {
 
 	it('performs one http request per getTranslation call', () => {
 		const http = new FakeHttpClient();
-		const loader = new TranslatePoHttpLoader(<any>http);
+		const loader = new TranslatePoHttpLoader(http as any);
 
 		loader.getTranslation('en').subscribe();
 		loader.getTranslation('fr').subscribe();
@@ -60,7 +60,7 @@ describe('TranslatePoHttpLoader.getTranslation()', () => {
 	it('propagates http errors to the subscriber', () => {
 		const http = new FakeHttpClient();
 		http.response = throwError(new Error('not found'));
-		const loader = new TranslatePoHttpLoader(<any>http);
+		const loader = new TranslatePoHttpLoader(http as any);
 
 		let error: Error = null;
 		loader.getTranslation('en').subscribe(() => undefined, (err: Error) => error = err);
