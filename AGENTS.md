@@ -6,8 +6,8 @@ Angular library that loads `.po` (gettext) files for `ngx-translate`. Single cla
 
 - Setup: `npm install` (no `node_modules` checked in).
 - Build: `npm run build` (`clean` + `tsc`, outputs to `dist/`, which is what gets published as `main`/`typings`).
+- Test: `npm test` — compiles `src/` + `test/` via `tsconfig.test.json` into `.test-build/`, then runs Node's built-in test runner (`node --test`) over the compiled `*.test.js` files. Tests live in `test/` and use `node:test` + `assert` (hand-written typings in `test/globals.d.ts`) — deliberately no test framework dependency, since modern runners require TypeScript ≥ 4.3. Needs Node ≥ 20 (stable built-in test runner). Verify changes with `npm test` **and** `npm run build`.
 - Lint: `npm run lint` — **gotcha**: the script is `tslint --force '*.ts'`, which globs only root-level `.ts` files (there are none), so it lints nothing in practice. Style enforcement happens by hand; don't trust lint to catch issues.
-- There are **no tests**. Verify changes with `npm run build` only.
 
 ## Toolchain quirks (old stack — don't modernize)
 

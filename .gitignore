@@ -9,6 +9,9 @@ npm-debug.log*
 # Compiled files
 dist
 
+# Test build files
+.test-build
+
 # Dependency directory
 node_modules
 
