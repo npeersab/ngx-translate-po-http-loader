@@ -5,15 +5,15 @@
 [![npm downloads](https://img.shields.io/npm/dt/%40npeersab%2Fngx-translate-po-http-loader.svg)](https://www.npmjs.com/package/@npeersab/ngx-translate-po-http-loader)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/npeersab/ngx-translate-po-http-loader/blob/master/LICENSE)
 
-Load `.po` (gettext) translation files for [`ngx-translate`](https://github.com/ngx-translate/core), upgraded for **Angular 20** and **ngx-translate 18**.
+Load `.po` (gettext) translation files for [`ngx-translate`](https://github.com/ngx-translate/core), upgraded for **Angular 21** and **ngx-translate 18**.
 
-> **Fork notice:** This project is a fork of [`@biesbjerg/ngx-translate-po-http-loader`](https://www.npmjs.com/package/@biesbjerg/ngx-translate-po-http-loader). All credit for the original library belongs to its author, [Kim Biesbjerg](https://github.com/biesbjerg). This fork maintains the Angular 20 compatible release line, published as [@npeersab/ngx-translate-po-http-loader](https://www.npmjs.com/package/@npeersab/ngx-translate-po-http-loader).
+> **Fork notice:** This project is a fork of [`@biesbjerg/ngx-translate-po-http-loader`](https://www.npmjs.com/package/@biesbjerg/ngx-translate-po-http-loader). All credit for the original library belongs to its author, [Kim Biesbjerg](https://github.com/biesbjerg). This fork maintains the Angular 21 compatible release line, published as [@npeersab/ngx-translate-po-http-loader](https://www.npmjs.com/package/@npeersab/ngx-translate-po-http-loader).
 
 ## Compatibility
 
 | Dependency            | Version                |
 | --------------------- | ---------------------- |
-| Angular               | `^20.0.0`              |
+| Angular               | `^21.0.0`              |
 | `@ngx-translate/core` | `^18.0.0`              |
 | rxjs                  | `^6.5.3 \|\| ^7.4.0`   |
 
@@ -104,7 +104,7 @@ Parsing details:
 ## Credits
 
 - Original project and author: **Kim Biesbjerg** — [`@biesbjerg/ngx-translate-po-http-loader`](https://www.npmjs.com/package/@biesbjerg/ngx-translate-po-http-loader) on npm and [biesbjerg/ngx-translate-po-http-loader](https://github.com/biesbjerg/ngx-translate-po-http-loader) on GitHub. This package is a fork of his work, published under the MIT license.
-- Current maintainer: **Noor Peersab** — fork upgraded to Angular 20 / ngx-translate 18, with a regression test suite.
+- Current maintainer: **Noor Peersab** — fork upgraded to Angular 21 / ngx-translate 18, with a regression test suite.
 - Contributors to the original project: Eslam Mostafa, Colin Valière, Conor Mac Aoidh, Sean G. Wright.
 
 ## License

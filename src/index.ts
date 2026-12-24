@@ -1,5 +1,5 @@
-import { HttpClient } from '@angular/common/http';
-import { TranslateLoader } from '@ngx-translate/core';
+import type { HttpClient } from '@angular/common/http' with { 'resolution-mode': 'require' };
+import type { TranslateLoader } from '@ngx-translate/core' with { 'resolution-mode': 'require' };
 import * as gettext from 'gettext-parser';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
