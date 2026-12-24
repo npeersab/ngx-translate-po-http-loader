@@ -1,6 +1,6 @@
 {
   "name": "@npeersab/ngx-translate-po-http-loader",
-  "version": "16.0.0",
+  "version": "17.0.0",
   "description": "Load po files for use with ngx-translate",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",
@@ -36,8 +36,8 @@
   "homepage": "https://github.com/npeersab/ngx-translate-po-http-loader",
   "config": {},
   "peerDependencies": {
-    "@angular/core": "^19.0.0",
-    "@angular/common": "^19.0.0",
+    "@angular/core": "^20.0.0",
+    "@angular/common": "^20.0.0",
     "@ngx-translate/core": "^18.0.0",
     "rxjs": "^6.5.3 || ^7.4.0"
   },
@@ -45,11 +45,11 @@
     "gettext-parser": "7.0.1"
   },
   "devDependencies": {
-    "@angular/core": "^19.0.0",
-    "@angular/common": "^19.0.0",
+    "@angular/core": "^20.0.0",
+    "@angular/common": "^20.0.0",
     "rxjs": "^7.4.0",
     "zone.js": "0.15.1",
-    "typescript": "5.5.4",
+    "typescript": "5.8.3",
     "@ngx-translate/core": "18.0.0",
     "tslint": "5.8.0"
   }
