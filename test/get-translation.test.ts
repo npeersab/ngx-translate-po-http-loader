@@ -62,7 +62,7 @@ describe('TranslatePoHttpLoader.getTranslation()', () => {
 		http.response = throwError(new Error('not found'));
 		const loader = new TranslatePoHttpLoader(http as any);
 
-		let error: Error = null;
+		let error: any = null;
 		loader.getTranslation('en').subscribe(() => undefined, (err: Error) => error = err);
 
 		assert.ok(error, 'expected the http error to reach the subscriber');

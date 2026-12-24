@@ -2,14 +2,15 @@
     "compilerOptions": {
         "allowSyntheticDefaultImports": true,
         "noUnusedLocals": true,
-        "noImplicitAny": true,
+        "strict": true,
         "removeComments": true,
         "module": "node16",
         "moduleResolution": "node16",
         "sourceMap": true,
         "outDir": "dist/",
+        "rootDir": "src",
         "declaration": true,
-        "target": "es5",
+        "target": "es2015",
         "lib": [
             "dom",
             "es2015"
